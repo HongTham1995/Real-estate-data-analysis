@@ -1,142 +1,131 @@
-## **Trường**: Đại học Sài Gòn – Khoa Công nghệ Thông tin
-# 📊 Phân tích thị trường bất động sản tại TP. Hồ Chí Minh năm 2024-2025
+#    Phân tích thị trường bất động sản TP. Hồ Chí Minh (2024–2025)
 
-## **Giảng viên hướng dẫn**: *ThS. Đỗ Như Tài*
-## 👨‍👩‍👧‍👦 Nhóm thực hiện
+##  Tổng quan dự án
 
-| Thành viên             | MSSV       | Vai trò                                         |
-| ---------------------- | ---------- | ----------------------------------------------- |
-| Hồ Thị Thanh Thảo      | 3122410389 | Thu thập & tiền xử lý dữ liệu, tổng hợp báo cáo |
-| Nguyễn Thị Hồng Thắm   | 3122410392 | Trực quan hóa dữ liệu (Power BI)                |
-| Phan Văn Thảo          | 3122410391 | Mô hình ML & phân cụm                           |
-| Nguyễn Hoàng Thiên Bảo | 3122410019 | Phân tích EDA                                   |
-## 📌 Giới thiệu
+Dự án này phân tích thị trường bất động sản nhà ở tại TP. Hồ Chí Minh giai đoạn 2024–2025 dựa trên dữ liệu thực tế được thu thập từ website batdongsan.vn.
 
-Đây là đồ án môn **Phân tích Dữ liệu**, tập trung nghiên cứu thị trường **bất động sản nhà ở tại Thành phố Hồ Chí Minh** trong giai đoạn **2024 – 2025** dựa trên dữ liệu thực tế được thu thập từ sàn giao dịch trực tuyến **batdongsan.vn**.
-
-Mục tiêu của đề tài là áp dụng các kỹ thuật **Data Science & Machine Learning** để:
-
-* Phân tích đặc điểm thị trường bất động sản theo không gian và thời gian
-* Khám phá các yếu tố ảnh hưởng đến giá nhà
-* Phân khúc thị trường bằng thuật toán **K-Means**
-* Xây dựng và đánh giá các **mô hình dự đoán giá nhà**
+Mục tiêu của dự án là áp dụng các kỹ thuật **Khoa học dữ liệu và Học máy** để:
+- Hiểu đặc điểm thị trường bất động sản
+- Phân tích các yếu tố ảnh hưởng đến giá nhà
+- Phân khúc thị trường bằng thuật toán Machine Learning
+- Xây dựng dashboard trực quan hỗ trợ phân tích dữ liệu
 
 ---
 
-## 🎯 Mục tiêu nghiên cứu
+## 🎯 Mục tiêu dự án
 
-* Thu thập và xử lý ~10.000 tin đăng bán nhà tại TP.HCM
-* Phân tích phân bố giá, diện tích, số phòng, pháp lý theo quận/huyện
-* Phân tích xu hướng giá và nguồn cung giai đoạn 2024–2025
-* Phân cụm bất động sản thành các phân khúc thị trường
-* So sánh hiệu quả các mô hình dự đoán giá:
-
-  * Linear Regression
-  * Decision Tree
-  * Random Forest
+- Phân tích phân bố giá nhà theo khu vực tại TP.HCM  
+- Xác định các yếu tố ảnh hưởng đến giá bất động sản  
+- Phân cụm thị trường bằng thuật toán K-Means  
+- Xây dựng mô hình dự đoán giá nhà  
+- Trực quan hóa dữ liệu bằng Power BI  
 
 ---
 
-## ❓ Câu hỏi nghiên cứu chính
+## 🗂️ Dữ liệu sử dụng
 
-* Giá bất động sản phân bố như thế nào tại TP.HCM?
-* Khu vực nào có giá và giá/m² cao nhất, thấp nhất?
-* Diện tích, số phòng, pháp lý ảnh hưởng đến giá ra sao?
-* Thị trường biến động như thế nào theo thời gian?
-* Có thể chia thị trường thành bao nhiêu phân khúc?
-* Mô hình nào dự đoán giá hiệu quả nhất?
+- Nguồn dữ liệu: batdongsan.vn  
+- Quy mô: khoảng 10.000 tin đăng  
+- Khu vực: 24 quận/huyện TP.HCM  
+- Thời gian: 2024–2025  
 
 ---
 
-## 🗂️ Nguồn dữ liệu
+## ⚙️ Công nghệ sử dụng
 
-* **Nguồn**: [https://batdongsan.vn](https://batdongsan.vn)
-* **Phạm vi không gian**: 24 quận/huyện TP.HCM
-* **Phạm vi thời gian**: 2024 – 2025
-* **Quy mô dữ liệu**: ~9.960 tin đăng
-
-### Thuộc tính chính
-
-| Thuộc tính   | Mô tả              |
-| ------------ | ------------------ |
-| price        | Giá bán (VNĐ)      |
-| area         | Diện tích (m²)     |
-| bedrooms     | Số phòng ngủ       |
-| bathrooms    | Số phòng tắm       |
-| district     | Quận/Huyện         |
-| legal_status | Tình trạng pháp lý |
-| date         | Ngày đăng          |
-| title        | Tiêu đề            |
-| description  | Mô tả              |
-| link         | Link bài đăng      |
+- Python (pandas, numpy)  
+- Thu thập dữ liệu: requests, BeautifulSoup  
+- Trực quan hóa: matplotlib, seaborn  
+- Machine Learning: scikit-learn  
+- Power BI (Dashboard)  
 
 ---
 
-## ⚙️ Công nghệ & Công cụ sử dụng
+##  Phần thực hiện chính: Trực quan hóa dữ liệu (Power BI)
 
-* **Ngôn ngữ**: Python
-* **Thu thập dữ liệu**: `requests`, `BeautifulSoup`
-* **Xử lý dữ liệu**: `pandas`, `numpy`
-* **Trực quan hóa**: `matplotlib`, `seaborn`
-* **Machine Learning**: `scikit-learn`
-* **Dashboard**: Power BI, Streamlit
+###  Vai trò: Data Visualization / Business Intelligence
+
+Tôi phụ trách xây dựng hệ thống trực quan hóa dữ liệu bằng Power BI nhằm chuyển đổi dữ liệu thô thành các insight có giá trị cho phân tích thị trường.
 
 ---
 
-## 🔍 Phương pháp thực hiện
+## 📌 Dashboard Power BI
 
-### 1️⃣ Web Scraping
+### 🏠 1. Tổng quan thị trường bất động sản
 
-* Thu thập dữ liệu tự động từ batdongsan.vn
-* Luân phiên User-Agent, delay ngẫu nhiên, lưu theo batch
-
-### 2️⃣ Tiền xử lý dữ liệu
-
-* Xử lý missing values
-* Chuẩn hóa giá, diện tích, ngày tháng
-* Loại bỏ outliers và dữ liệu không hợp lệ
-* Log-transform biến giá
-
-### 3️⃣ Phân tích khám phá dữ liệu (EDA)
-
-* Phân bố giá, diện tích
-* So sánh giá theo quận/huyện
-* Phân tích tương quan đa biến
-* Phân tích xu hướng theo thời gian
-
-### 4️⃣ Phân cụm dữ liệu
-
-* Thuật toán **K-Means**
-* Xác định số cụm tối ưu bằng Elbow Method
-* Phân tích đặc điểm từng cụm
-
-### 5️⃣ Mô hình dự đoán giá
-
-* Linear Regression
-* Decision Tree
-* Random Forest
-* Đánh giá bằng MAE, RMSE, R²
-* Phân tích Feature Importance
+<img width="1240" height="640" alt="image" src="https://github.com/user-attachments/assets/40646ef7-fe08-4897-8104-ea7d475bdaa3" />
 
 ---
 
-## 📈 Kết quả nổi bật
+### 💰 2. Giá bất động sản theo khu vực
 
-* Thị trường có **phân bố giá lệch phải mạnh**
-* Giá/m² phân hóa rõ rệt giữa:
+<img width="1240" height="640" alt="image" src="https://github.com/user-attachments/assets/37232786-31cf-43ed-9c1b-949e971fba02" />
 
-  * Lõi trung tâm
-  * Vành đai phát triển
-  * Khu vực vùng ven
-* **Random Forest** cho kết quả dự đoán tốt nhất
-* Vị trí (quận/huyện) và diện tích là yếu tố ảnh hưởng mạnh nhất đến giá
-* Có thể phân chia thị trường thành các **phân khúc rõ rệt**
+
+
+---
+
+### 📈 3. Xu hướng giá theo thời gian
+
+<img width="1240" height="640" alt="image" src="https://github.com/user-attachments/assets/f1f1d97a-dc0b-4997-a12a-5f459755c7be" />
+
+
+
+---
+
+### 🏡 4. Đặc điểm bất động sản
+<img width="1240" height="640" alt="image" src="https://github.com/user-attachments/assets/d491452d-f4ef-4bce-914b-dd98dfd1cace" />
+
+
+---
+
+## 📌 Công việc đã thực hiện
+
+### 1. Xử lý và mô hình hóa dữ liệu trong Power BI
+- Làm sạch và chuẩn hóa dữ liệu đầu vào  
+- Xây dựng mối quan hệ giữa các bảng dữ liệu  
+- Thiết kế mô hình dữ liệu phục vụ phân tích  
+
+---
+
+### 2. Xây dựng Dashboard phân tích
+- Tổng quan thị trường bất động sản  
+- Phân tích giá theo khu vực  
+- Phân tích xu hướng giá theo thời gian  
+- Phân tích đặc điểm nhà ở  
+
+---
+
+### 3. Phân tích & kể chuyện dữ liệu (Data Storytelling)
+- Phân tích khu vực có giá cao và thấp  
+- Xác định sự chênh lệch giữa trung tâm và vùng ven  
+- Làm rõ các yếu tố ảnh hưởng đến giá nhà  
+
+---
+
+## 📈 Kết quả đạt được
+
+- Thị trường bất động sản có phân bố giá lệch phải rõ rệt  
+- Khu vực trung tâm có giá cao vượt trội so với vùng ven  
+- Vị trí địa lý là yếu tố ảnh hưởng mạnh nhất đến giá  
+- Random Forest cho kết quả dự đoán tốt nhất trong các mô hình  
+
+---
+
+## 💡 Kỹ năng đạt được
+
+- Xử lý và phân tích dữ liệu  
+- Trực quan hóa dữ liệu bằng Power BI  
+- Xây dựng dashboard phân tích  
+- Tư duy phân tích dữ liệu kinh doanh  
+- Kỹ năng kể chuyện dữ liệu (Data Storytelling)  
+- Machine Learning cơ bản  
+
+---
 
 ## 🚀 Hướng phát triển
 
-* Mở rộng dữ liệu sang các năm tiếp theo
-* Bổ sung dữ liệu quy hoạch & hạ tầng
-* Xây dựng web app dự đoán giá nhà trực tuyến
-* Áp dụng các mô hình nâng cao (XGBoost, LightGBM)
-
-
+- Tự động hóa thu thập dữ liệu real-time  
+- Triển khai dashboard online  
+- Tích hợp mô hình dự đoán vào ứng dụng web  
+- Mở rộng dữ liệu sang nhiều năm hơn  
